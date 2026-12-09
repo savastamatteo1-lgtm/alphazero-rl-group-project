@@ -1,8 +1,32 @@
 # AlphaZero RL Group Project
 
-This is a reinforcement learning working group project. We use [Alpha Zero General](https://github.com/suragnair/alpha-zero-general) as our starting point to study AlphaZero’s self-play and tree search, reproduce the learning loop in PyTorch, and test a small modification on a bounded chess task.
+We study how AlphaZero learns to play board games through self-play and Monte Carlo tree search. Our first experiment trained a PyTorch network to play tic-tac-toe and compared its decisions with exact minimax play.
 
-The starting code comes from [upstream commit `f1a78e0`](https://github.com/suragnair/alpha-zero-general/commit/f1a78e0505c614205f8c60eaa82cd644a07a84b3) and retains its MIT license.
+The project builds on [Alpha Zero General](https://github.com/suragnair/alpha-zero-general) by Surag Nair and contributors, starting from [commit `f1a78e0`](https://github.com/suragnair/alpha-zero-general/commit/f1a78e0505c614205f8c60eaa82cd644a07a84b3). The original [MIT license and copyright notice](LICENSE) are included.
+
+## What we added
+
+- A [PyTorch policy and value network for tic-tac-toe](tictactoe/pytorch/) that trains with the upstream self-play loop and tree search.
+- [Scripts to train the agent, inspect its search tree, and play against it](lab/README.md).
+- [Group notes on bandits, tree search, self-play, and the AlphaZero training objective](docs/01_mcts_alphazero_theory.pdf).
+
+## Run the tic-tac-toe experiment
+
+From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r lab/requirements.txt
+python -m lab.train_tictactoe
+python -m lab.pit_tictactoe
+```
+
+After training, run `python -m lab.viz_mcts` to draw a search tree and compare the network's initial move probabilities with the search results. The [lab guide](lab/README.md) describes the visualiser settings.
+
+## Results
+
+In a single training run, the network's highest-probability move was minimax-optimal in **90.9% of 4,520 evaluated positions**. The [lab guide](lab/README.md#results-of-the-first-run) reports the match results and limitations of the run.
 
 ## Upstream documentation
 
